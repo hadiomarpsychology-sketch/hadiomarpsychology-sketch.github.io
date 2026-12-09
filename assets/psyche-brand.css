@@ -1,0 +1,17 @@
+/* Shared journal-inspired identity. Reading surfaces keep their own writing direction. */
+:root{--psy-ink:#19171b;--psy-accent:#ff8294;--psy-line:#57434a;--psy-type:system-ui,-apple-system,"Segoe UI",sans-serif}
+.psy-brandbar,.psyche-header,.px-prototype-nav.psy-brandbar{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.15rem 1.1rem;margin:0;padding:.65rem max(1.1rem,calc((100vw - 72rem)/2));background:var(--psy-ink)!important;color:white!important;border:0;border-bottom:2px solid #a73754;box-shadow:none;font:600 .92rem/1.35 var(--psy-type);text-align:start}
+.psy-brandbar>a,.psy-brandbar>a:first-child{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;color:#fbebef!important;font:inherit;text-decoration:none}
+.psy-brandbar>a:hover,.psy-brandbar>a:focus-visible{text-decoration:underline;text-underline-offset:.26em}
+.psy-brandbar .psy-signature,.psyche-header .identity{direction:ltr;display:inline-flex;align-items:center;gap:.38em;padding-inline-end:.25em;font:800 1.7rem/1 var(--psy-type)!important;letter-spacing:-.06em;text-transform:uppercase;color:#fff!important}
+.psy-signature img,.psyche-header .identity img{width:1.25em;height:1.25em;max-width:none;display:block;margin:0;border:0;border-radius:0}
+.psy-signature b,.identity b{font:inherit}.psy-signature b::after,.identity b::after{content:".";color:var(--psy-accent)}
+.psyche-header .identity::after{content:none}.psyche-header{display:block;padding:0}
+.psy-branded main h1,.psy-branded main h2,.psy-branded .hero h1,.psy-branded header h1{font-family:var(--psy-type);text-wrap:balance}
+.psy-branded main h1,.psy-branded header h1{font-weight:800;line-height:1.16}
+.psy-branded :is(.tile,.card,.panel,.deskbox){border-radius:16px}
+.psy-branded :focus-visible{outline:3px solid #d44b66!important;outline-offset:3px}
+.psy-projects{background:#171619;color:#fbf2f4}.psy-projects main section{border-color:#ff8294}.psy-projects li+li{border-color:#58484e}
+.psy-projects main a:hover{color:#ffb1bc}
+@media(max-width:640px){.psy-brandbar,.px-prototype-nav.psy-brandbar{gap:0 .85rem;padding:.45rem 1rem}.psy-brandbar>a{font-size:.88rem}}
+@media print{.psy-brandbar,.psyche-header{display:none!important}}
