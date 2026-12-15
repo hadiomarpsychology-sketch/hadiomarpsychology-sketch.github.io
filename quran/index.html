@@ -7,6 +7,7 @@
 <label>My recording · تسجيلي <input type="file" accept="audio/*" id="my-file"></label>
 <p role="status" id="sound-status"></p>
 <div id="deck" hidden>
+<button id="preset" hidden>Al-Fātiḥah · 24.42 s · تحديد الآيات السبع</button>
 <audio id="mine" controls preload="metadata" style="width:100%"></audio>
 <div class="tools"><label>Speed · السرعة <select id="rate" dir="ltr"><option>0.5</option><option>0.75</option><option>0.9</option><option selected>1</option><option>1.25</option></select></label>
 <button id="begin">Set start · البداية</button><button id="finish">Set end · النهاية</button></div>
@@ -63,11 +64,18 @@ function practice(){
  };
  player.onloadedmetadata=()=>{
  if(!url||!Number.isFinite(player.duration)||player.duration<=0){status.textContent="Try an MP3 · جرّب ملف MP3";return}
+ $("preset").hidden=chapter!==1||Math.abs(player.duration-24.425)>.25;
  $("deck").hidden=false;player.playbackRate=+$("rate").value;display();
  };
  player.onerror=()=>{if(url){$("deck").hidden=true;status.textContent="Cannot play file · تعذّر تشغيل الملف"}};
  $("rate").onchange=()=>player.playbackRate=+$("rate").value;
- function mark(i){
+ $("preset").onclick=()=>{
+ if(chapter!==1||!Number.isFinite(player.duration)||Math.abs(player.duration-24.425)>.25)return;
+ const times=[0,3.05,6.15,8.30,10.8,14.36,17.22,player.duration];
+ times.slice(0,-1).forEach((t,i)=>marks.set(String(i+1),[t,times[i+1]]));
+ choose();status.textContent="Seven approximate timings loaded · تم تحديد الآيات السبع تقريبياً";
+};
+function mark(i){
  stop();let pair=[...bounds()];pair[i]=player.currentTime;
  if(pair[1]-pair[0]<0.1){status.textContent="End must follow start · يجب أن تكون النهاية بعد البداية";return}
  status.textContent="";marks.set(ayah.value,pair);display();
