@@ -105,3 +105,16 @@ body.psy-branded #pricing .rate-menus details{overflow-x:auto}
 body.psy-branded main :is(.grid,.rate-menus)>*{min-width:0}
 @media(max-width:480px){body.psy-branded main :is(.grid,.rate-menus){grid-template-columns:minmax(0,1fr)!important}.pnav.plang{gap:8px}.pnav.plang .pword{font-size:26px}.pnav.plang .px-global-trigger{max-width:120px!important}}
 @media print{body nav.pnav{display:none}}
+
+html:not(.px-entered) body > :not(#px-entry){display:none!important}
+html:not(.px-entered),html:not(.px-entered) body{background:#111!important;margin:0!important}
+#px-entry{position:fixed!important;inset:0!important;z-index:2147483647!important;background:#111;color:#faf6ed;overflow:auto;display:grid;place-items:center;padding:22px;box-sizing:border-box;font:17px/1.6 Arial,sans-serif;text-align:center}
+#px-entry section{width:min(100%,490px);margin:auto}
+#px-entry strong{font:36px Georgia,serif;color:#ff6250}
+#px-entry h1{font:bold 26px/1.6 Arial,sans-serif;color:inherit;margin:20px 0 8px}
+#px-entry p{font:16px/1.5 Arial,sans-serif;color:#dedbd5;margin:8px 0 22px}
+#px-entry label{display:block;font:15px/1.6 Arial,sans-serif;color:#ddd;cursor:pointer}
+#px-entry input{appearance:auto;width:19px;height:19px;vertical-align:middle;accent-color:#ff6250}
+#px-entry button{display:block;width:100%;min-height:54px;background:#ff6250;color:#151110;font:bold 18px/1.4 Arial,sans-serif;border:0;border-radius:7px;cursor:pointer;margin:22px auto 0;padding:12px}
+#px-entry :focus-visible{outline:3px solid white;outline-offset:4px}
+#px-entry small{display:block;color:#ccc;font:14px/1.55 Arial,sans-serif}
