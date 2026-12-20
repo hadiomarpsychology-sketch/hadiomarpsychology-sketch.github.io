@@ -1,4 +1,11 @@
 (()=>{
+ function recordVisit(){
+  try{if(sessionStorage.getItem('px-visit-counted'))return;sessionStorage.setItem('px-visit-counted','1')}catch{return}
+  fetch('https://psyche-consent-72ef1.hadiomarpsychology.chatgpt.site/visit',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',headers:{'Content-Type':'text/plain'},body:'visit',keepalive:true}).catch(()=>{});
+ }
+ if(document.prerendering)document.addEventListener('prerenderingchange',recordVisit,{once:true});else recordVisit();
+})();
+(()=>{
 const root=document.documentElement,key='px-entry-v1';
 const enter=()=>root.classList.add('px-entered');
 try{if(sessionStorage.getItem(key)==='yes'){enter();return}}catch{}
@@ -8,7 +15,7 @@ box.id='px-entry';box.dir='rtl';box.lang='ar';box.className='notranslate';box.tr
 box.innerHTML=`<section aria-labelledby="px-declaration"><strong>إقرار الدخول</strong>
 <h1 id="px-declaration">أُقرّ بأنني فلسطيني وأعترف بدولة فلسطين.</h1>
 <label><input type="checkbox" autocomplete="off"> أوافق على حفظ عنوان الإنترنت الخاص باتصالي وتاريخ اليوم في سجلّ خاص بصاحب الموقع لمتابعة الدخول (اختياري).</label>
-<small>يمكنك الدخول دون مشاركة عنوانك. تُحذف السجلات الأقدم من ٣٠ يومًا عند الحفظ التالي.</small>
+<small>يُحتسب فتح الموقع مرة لكل علامة تبويب دون حفظ عنوانك في العدّاد. يمكنك الدخول دون حفظ عنوانك في سجل الدخول. تُحذف السجلات الأقدم من ٣٠ يومًا عند الحفظ التالي.</small>
 <button type="button" aria-describedby="px-declaration">أُقرّ وأدخل</button>
 <div role="status" aria-live="polite"></div></section>`;
 const originalTitle=document.title;
