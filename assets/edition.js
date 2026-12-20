@@ -37,11 +37,11 @@ btn.addEventListener('click',async e=>{
 const menu=document.querySelector('.pnav details'),lang=document.querySelector('.px-one-menu');
 if(lang)document.querySelector('.pnav').append(lang);
 document.addEventListener('click',e=>{
- if(!menu.contains(e.target)||e.target.closest('a')) menu.open=false;
+ if(menu&&(!menu.contains(e.target)||e.target.closest('a'))) menu.open=false;
  if(lang&&!lang.contains(e.target)&&!lang.querySelector('.px-global-panel').hidden)lang.querySelector('.px-global-trigger').click();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
-if(!document.body.classList.contains('phome'))return;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu?.open){menu.open=false;menu.querySelector('summary').focus()}});
+if(!document.body.classList.contains('phome')||!document.querySelector('figure canvas'))return;
 const c=document.querySelector('figure canvas'),ctx=c.getContext('2d'),tau=Math.PI*2;
 let index=0;
 function render(){
@@ -73,7 +73,7 @@ function render(){
  ctx.fillStyle='rgba(21,10,8,.085)';ctx.fill(path);
  ctx.strokeStyle='hsl(6 100% '+(52+z*8)+'%)';ctx.stroke(path);
  });
- document.querySelector('#plate').innerHTML='Fig. 0'+(index+1)+' &nbsp; / &nbsp; <span class="pen">'+['Resonance','Phase','Continuum'][index]+'</span><span class="par">'+['رنين','طور','استمرارية'][index]+'</span>';
+ document.querySelector('#plate').innerHTML='الشكل 0'+(index+1)+' &nbsp; / &nbsp; <span class="par">'+['رنين','طور','استمرارية'][index]+'</span>';
 }
 document.querySelectorAll('figcaption button').forEach((b,i)=>b.onclick=()=>{index=(index+(i?1:2))%3;render()});
 render();
