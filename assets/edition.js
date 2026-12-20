@@ -5,15 +5,14 @@ try{if(sessionStorage.getItem(key)==='yes'){enter();return}}catch{}
 if(document.getElementById('px-entry'))return;
 const box=document.createElement('div');
 box.id='px-entry';box.dir='rtl';box.lang='ar';box.className='notranslate';box.translate=false;
-box.innerHTML=`<section aria-labelledby="px-declaration"><strong dir="ltr">Psyché</strong>
+box.innerHTML=`<section aria-labelledby="px-declaration"><strong>إقرار الدخول</strong>
 <h1 id="px-declaration">أُقرّ بأنني فلسطيني وأعترف بدولة فلسطين.</h1>
-<p dir="ltr" lang="en">I declare that I am Palestinian and recognize the State of Palestine.</p>
-<label><input type="checkbox" autocomplete="off"> أوافق اختياريًا على حفظ عنوان IP وتاريخ اليوم في سجل خاص بصاحب الموقع لمتابعة الدخول.</label>
-<small dir="ltr" lang="en">Optional — I agree to share my IP address and today's date with the site owner for private access records.</small>
+<label><input type="checkbox" autocomplete="off"> أوافق على حفظ عنوان الإنترنت الخاص باتصالي وتاريخ اليوم في سجلّ خاص بصاحب الموقع لمتابعة الدخول (اختياري).</label>
 <small>يمكنك الدخول دون مشاركة عنوانك. تُحذف السجلات الأقدم من ٣٠ يومًا عند الحفظ التالي.</small>
-<small dir="ltr" lang="en">You can enter without sharing. Records older than 30 days are cleared on the next save.</small>
-<button type="button" aria-describedby="px-declaration">أُقرّ وأدخل · I agree and enter</button>
+<button type="button" aria-describedby="px-declaration">أُقرّ وأدخل</button>
 <div role="status" aria-live="polite"></div></section>`;
+const originalTitle=document.title;
+document.title='إقرار الدخول';
 document.body.prepend(box);
 const input=box.querySelector('input'),btn=box.querySelector('button');
 input.checked=false;
@@ -26,12 +25,12 @@ btn.addEventListener('click',async e=>{
    const res=await fetch('https://psyche-consent-72ef1.hadiomarpsychology.chatgpt.site/consent',{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:'{"allowIp":true}',signal:ac.signal});
    if(res.status!==204)throw Error();
   }catch{
-   box.querySelector('[role=status]').textContent='تعذّر تأكيد الحفظ. اضغط مجددًا للدخول دون إعادة الإرسال. · Save unconfirmed. Press again to enter without resending.';
+   box.querySelector('[role=status]').textContent='تعذّر تأكيد الحفظ. اضغط مجددًا للدخول دون إعادة الإرسال.';
    input.checked=false;btn.disabled=input.disabled=false;btn.focus();return;
   }finally{clearTimeout(timer)}
  }
  try{sessionStorage.setItem(key,'yes')}catch{}
- box.remove();enter();window.scrollTo(0,0);
+ box.remove();document.title=originalTitle;enter();window.scrollTo(0,0);
 });
 })();
 (()=>{
