@@ -1,5 +1,5 @@
 :root{--accent:#ff503e;--line:#343433;--white:#f6f3ec;--dim:#bcbab5;--edge:max(5vw,(100vw - 1280px)/2)}
-.pen{display:none!important}
+.par{display:none!important}
 body .pnav,body .pnav *{box-sizing:border-box}
 body nav.pnav{position:relative;z-index:1000;display:flex;align-items:center;gap:32px;width:100%;max-width:none;margin:0;padding:0 var(--edge);height:84px;background:#101010;color:var(--white);font:500 15px/1.5 Arial,sans-serif;border-bottom:1px solid var(--line)}
 body .pnav a,.phome a{color:inherit!important;text-decoration:none}
@@ -135,3 +135,8 @@ body.psy-branded main :is(.grid,.rate-menus)>*{min-width:0}
 @media(max-width:740px){#px-international .px-lang-panel{top:70px;right:12px;max-height:calc(100dvh - 88px)}#px-international .px-lang-trigger span:last-child{max-width:91px}}
 @media(max-width:420px){#px-international .px-lang-trigger{padding:7px!important;min-height:42px}#px-international .px-lang-trigger span:last-child{max-width:75px}.pnav.plang{gap:7px!important}#px-international .px-lang-panel{padding:12px}}
 @media print{#px-international{display:none!important}}
+
+/* English-first pages: visible content is never hidden just because a language was selected. */
+html[dir=rtl] body :is(h1,h2,h3,p,li,button,label,summary,td,th){letter-spacing:normal;overflow-wrap:anywhere}html[dir=rtl] body :is(h1,h2,h3){line-height:1.25}
+#px-international .px-lang-panel{isolation:isolate}#px-international .px-lang-note{font-size:14px}
+@media(max-width:1080px){.pnav .pdirect{display:none}}

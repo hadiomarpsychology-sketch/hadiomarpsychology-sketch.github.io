@@ -44,7 +44,7 @@ function render(){
  ctx.fillStyle='rgba(21,10,8,.085)';ctx.fill(path);
  ctx.strokeStyle='hsl(6 100% '+(52+z*8)+'%)';ctx.stroke(path);
  });
- document.querySelector('#plate').innerHTML='0'+(index+1)+' &nbsp; / &nbsp; <span class="par">'+['رنين','طور','استمرارية'][index]+'</span>';
+ document.querySelector('#plate').innerHTML='0'+(index+1)+' &nbsp; / &nbsp; <span class="px-english">'+['Resonance','Phase','Continuity'][index]+'</span>';
 }
 document.querySelectorAll('figcaption button').forEach((b,i)=>b.onclick=()=>{index=(index+(i?1:2))%3;render()});
 render();
