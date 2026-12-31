@@ -1,0 +1,22 @@
+/* Psyché homepage identity */
+.psyche-home{--accent:#ff6e80;--surface:#18181c;--outline:#50454b;--type:system-ui,-apple-system,"Segoe UI",sans-serif;font-family:var(--type)}
+.psyche-home .wrap{max-width:1200px;padding-inline:clamp(1.15rem,4vw,3.5rem)}
+.psyche-header{position:relative;z-index:6;background:#101013;border-bottom:1px solid var(--outline)}
+.masthead,.quick-links{display:flex;align-items:center;justify-content:space-between;gap:clamp(.6rem,2vw,2.25rem)}
+.masthead{min-height:5rem}.identity{font:850 clamp(2rem,4vw,3.1rem)/1 var(--type);letter-spacing:-.075em;text-decoration:none;color:#fff3f5}
+.identity::after{content:"";display:inline-block;background:var(--accent);width:.18em;height:.18em;border-radius:50%;margin-inline-start:.07em}
+.quick-links>a,.more>summary{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:none;font-size:.95rem}
+.more>summary{cursor:pointer;list-style:none}.more>summary::after{content:"⌄";padding-inline-start:.4em}.menu-panel{position:absolute;inset-inline:0;top:100%;background:#171719;color:white;padding:.6rem 0;border-bottom:1px solid var(--outline);max-height:65vh;overflow:auto}.menu-panel .brand{display:none}
+.psyche-home .hero{background:#151519!important;padding-block:clamp(2.2rem,6vw,5.4rem)!important;border-bottom:1px solid var(--outline)}
+.psyche-home .hero::before{display:none}.hero-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);align-items:center;gap:clamp(1rem,4vw,4rem)}
+.psyche-home .hero h1{font:800 clamp(2.4rem,5vw,5rem)/1.16 var(--type);letter-spacing:normal;color:#fff5f6;margin-block:.28em}
+.psyche-home .hero .lead{font-size:clamp(1.06rem,2vw,1.36rem);color:#e7dce0;max-width:54ch}
+.psyche-home .hero .kicker{color:var(--accent);font-size:.97rem}.psyche-home .btn{border-radius:12px;min-height:44px}
+.identity-art{display:grid;position:relative;aspect-ratio:1.18;isolation:isolate;overflow:hidden;direction:ltr;background:linear-gradient(145deg,#3f1823,#ab2347 60%,#f25776);border-radius:24% 8% 24% 8%}
+.identity-art i{position:absolute;width:70%;height:99%;border:clamp(3px,.5vw,8px) solid #ffb2c1;transform:rotate(33deg);border-radius:50%;top:0;left:1%}
+.identity-art i:nth-child(2){left:12%}.identity-art i:nth-child(3){left:23%}.identity-art i:nth-child(4){left:34%}.identity-art i:nth-child(5){left:45%}
+.psyche-home .grid{gap:1rem}.psyche-home .tile,.psyche-home .deskbox{background:var(--surface)!important;border:1px solid var(--outline)!important;border-radius:18px}.psyche-home .tile p{color:#eee0e4}.psyche-home .tile h3{color:#ff9bab}
+.psyche-home a:focus-visible,.psyche-home summary:focus-visible{outline:3px solid #ffb4c1!important;outline-offset:3px}
+html.px-a11y-contrast .psyche-home :is(.hero,.tile,section,.deskbox){background:#fff!important;color:#111!important}
+html.px-a11y-contrast .psyche-home :is(.hero h1,.hero p,.hero .kicker,.tile h3,.tile p){color:#111!important}
+@media(max-width:760px){.hero-layout{grid-template-columns:1fr}.identity-art{display:none}.masthead{flex-wrap:wrap;padding-block:.6rem}.menu-panel .nav{padding-inline:1rem}.quick-links{flex-wrap:wrap}.psyche-home .hero h1{max-width:22ch}}
