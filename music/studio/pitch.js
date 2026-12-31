@@ -1,0 +1,5 @@
+class Shift extends AudioWorkletProcessor{
+ constructor(){super();this.buf=new Float32Array(16384);this.w=0;this.phase=0;this.r=1;this.target=1;this.port.onmessage=e=>{this.target=Math.max(.8,Math.min(1.25,Number(e.data)||1))}}
+ process(inputs,outputs){let a=inputs[0]?.[0],b=outputs[0]?.[0];if(!b)return true;let n=this.buf.length,span=Math.min(2400,Math.floor(sampleRate*.045));for(let i=0;i<b.length;i++){let x=a?.[i]||0;this.buf[this.w]=x;this.r+=(this.target-this.r)*.003;this.phase=(this.phase+(1-this.r)/span+1)%1;let p=this.phase,q=(p+.5)%1;let tap=t=>{let z=(this.w-128-t*span+n)%n,j=Math.floor(z);return this.buf[j]*(1-z+j)+this.buf[(j+1)%n]*(z-j)};let g=.5-.5*Math.cos(2*Math.PI*p),h=.5-.5*Math.cos(2*Math.PI*q);b[i]=tap(p)*g+tap(q)*h;this.w=(this.w+1)%n}return true}
+}
+registerProcessor('studio-shift',Shift);
