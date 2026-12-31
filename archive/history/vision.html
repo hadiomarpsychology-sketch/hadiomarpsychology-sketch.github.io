@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Hadi Omar"><title>LDT founding vision and implementation audit | Hadi Omar</title><style>body{margin:0;background:#111;color:#eee;font:16px/1.65 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:30px 20px 70px}a{color:#ffab84}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08}h2{line-height:1.25}section{border-top:1px solid #48413d;padding:22px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#191919;padding:16px;border-radius:6px}small{color:#c8bdb9}.nav{display:flex;gap:16px;flex-wrap:wrap}li{margin:.55em 0}.lang{border-left:2px solid #ffab84;padding-left:16px}code{font-family:monospace}</style><main><div class="nav"><a href="/">Home</a><a href="/authorship/">Authorship</a><a href="/archive/history/">Historical archive</a></div><p><small>HADI OMAR · LUZ DIVINA TARI → PSYCHÉ</small></p><h1>LDT founding vision and implementation audit</h1><p>Selected original source-grounded synthesis from the Gemini-export audit; the underlying private conversation and developer secrets remain excluded.</p><section><h2>Product architecture, principles and source mapping</h2><pre>## 2. Product architecture
+
+| Product | Purpose | Proposed starting point | Readiness |
+|---|---|---|---|
+| **LDT Public** | Research, education, cultural and linguistic heritage, music, books, professional portfolio and supported payments | Existing website / multilingual prototype | Prototype exists; no verified production integrations |
+| **LDT Private** | Self-hosted conversational workspace, document retrieval, personal memory, local model inference | Open WebUI and a local model provider | Discussed extensively; not verified in this audit |
+| **LDT Studio** | Assisted coding, tests, upgrades, debugging and packaging as a macOS app | Version-controlled development agent and desktop wrapper | Code sketches in PDF; not validated |
+
+**Boundary:** Public content must never automatically expose private chat archives, identity documents, credentials, research participants&#x27; information or confidential records.
+
+## 3. Foundational principles traceable to the conversation
+
+- **Data sovereignty and consent:** user controls what is stored, exported, shared or deleted; local-first by default (pp. 33, 58–59).
+- **Legal and ethical operation:** respect human rights, dignity, privacy and other people&#x27;s interests (p. 33; pp. 69–72).
+- **Explainability:** show what an automated task proposes to do and why; no hidden destructive operations (pp. 58–59).
+- **Cultural memory and access:** heritage, poetry, historical knowledge, language and education should shape the public-facing identity (pp. 58–72).
+- **Reciprocal value:** equitable access and contributor compensation as a possible governance/economic model; financial terms require a separate policy and legal review (pp. 59–61, 71–72).
+- **Continuous learning:** retain explicit corrections and approved preferences, not uncontrolled retraining or silent self-modification (pp. 73–75, 140–141).
+
+## 4. Source-to-component mapping
+
+| PDF pages | Discussed implementation | Audit observation |
+|---|---|---|
+| 1–33 | Open WebUI installation and Node/Python dependency troubleshooting | Repeated errors and ad hoc changes; rebuild from pinned supported versions rather than copying fixes blindly |
+| 33–40 | Privacy goals, desktop wrapper and app launch | Self-hosting alone does not guarantee offline operation or no data transmission |
+| 41–57 | Open Interpreter and local agent setup | Needs explicit command permissions, sandboxing and task logs |
+| 58–72 | Ten-point manifestos, dignity, cultural and ethical framing | Preserve as attributed drafts pending user editorial approval |
+| 73–100 | `sovereign_core.py`, local memory and GUI concepts | Useful prototype ideas; implementation requires code review and tests |
+| 101–130 | Creative/poetry tools and web application concepts | Treat as optional creative module, not core infrastructure |
+| 131–139 | Fundraiser and digital book portal website concepts | Reconcile with current LDT site rather than replacing it without approval |
+| 140–160 | Self-coding agent, `ldt_memory.db`, desktop packaging | Require review-before-run, change diffs, rollback and independent test execution |
+| 160–190 | Local transformer model, chat UI and model bridge | Verify model licenses, hardware compatibility, API schemas and endpoint authentication |
+| 191–198 | Website routes, `index.html`, `book.html`, GitHub and reset controls | Public/private route separation and process-scoped shutdown essential |
+
+</pre></section><section><h2>Proposed architecture and development sequence</h2><pre>## 6. Proposed architecture, subject to approval
+
+```text
+LDT PUBLIC (static site / approved hosting)
+  ├── Research, publishing, culture, music, education
+  ├── Language selector + verified Arabic-derived vocabulary archive
+  └── Approved payment-provider checkout (no private data on GitHub Pages)
+
+LDT PRIVATE (localhost only)
+  ├── Open WebUI or other selected frontend (one supported baseline)
+  ├── Local model runner; cloud APIs opt-in and labeled
+  ├── Document retrieval and encrypted/controlled local storage
+  └── Memory store with provenance, edit/delete/export controls
+
+LDT STUDIO (development workspace)
+  ├── Git repository and branch-per-change workflow
+  ├── Agent proposes changes → diff → tests → user approval → apply
+  ├── Permission-limited tool execution and logs
+  └── Reproducible macOS application packaging
+```
+
+## 7. Recommended build order
+
+**Phase 0 — Preservation:** archive original Gemini PDF unchanged; inventory source ZIPs and website files; create a private Git repository; rotate transcript-exposed secrets.  
+**Phase 1 — Reproducible local baseline:** inspect Mac hardware and installed tools, choose one compatible frontend/model combination, pin dependency versions, and test a single chat end-to-end.  
+**Phase 2 — Memory and documents:** add provenance-aware, editable memory and document search, with opt-in cloud connections.  
+**Phase 3 — Studio:** implement coding suggestions in branches, with diffs, tests and explicit execution permissions.  
+**Phase 4 — Public site:** merge verified academic and cultural content into the multilingual LDT website, preserving originals and private/public boundaries.  
+**Phase 5 — Packaging and release:** sign/package a macOS application; security review; backup/restore tests; deploy the public site separately.
+
+</pre></section><section><small>Hadi Omar · historical project record, archived 31 December 2026. Original contributions credited to Hadi Omar; AI-assisted development and third-party sources retain their respective rights and attribution. Historical prototypes are not active services.</small></section></main></html>
