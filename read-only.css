@@ -1,0 +1,6 @@
+/* Read-only publication: standard browser copy/print deterrents, not DRM. */
+html, body, body * { -webkit-user-select:none !important; user-select:none !important; }
+input, textarea, select, [contenteditable="true"] { -webkit-user-select:text !important; user-select:text !important; }
+img, a { -webkit-user-drag:none; }
+body::after { content:"Hadi Omar · psychologistx.art"; position:fixed; right:12px; bottom:10px; z-index:10000; pointer-events:none; font:600 12px/1.4 system-ui,sans-serif; letter-spacing:.03em; padding:5px 9px; border-radius:5px; color:#e6dbc4; background:rgba(17,18,21,.82); border:1px solid rgba(225,212,181,.32); }
+@media print { body > * { display:none !important; } body::after { display:block !important; position:static !important; content:"Hadi Omar · psychologistx.art — printing is disabled for this publication."; color:#111 !important; background:none !important; border:0 !important; margin:24px; } }
